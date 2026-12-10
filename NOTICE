@@ -1,0 +1,50 @@
+RuDecider-0.8B (v3.2u2)
+Copyright 2026 RuDecider Contributors
+
+- Inference engine source code (`rudecider`): licensed under the Apache
+  License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+- Trained weights of `RuDecider-0.8B-v3.2u2` (`choice_head.pt`,
+  `lora_adapter/adapter_model.safetensors`): licensed under the Creative
+  Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  (CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode),
+  due to upstream training corpora including RuSentiment (CC BY-NC-SA 4.0)
+  and MultiNLI/XNLI (CC BY-SA 4.0).
+
+========================================================================
+Third-Party Base Model Attribution
+========================================================================
+
+This release contains trained LoRA adapter weights (`lora_adapter/`) and
+FP32 Set-Attention decision head weights (`choice_head.pt`) built on top
+of the pretrained base model:
+
+- Model: Qwen/Qwen3.5-0.8B (Alibaba Cloud / Qwen Team)
+- License: Apache License, Version 2.0
+- Pinned Hugging Face revision: 2fc06364715b967f1860aea9cf38778875588b17
+- Base weights SHA-256 (`model.safetensors-00001-of-00001.safetensors`):
+  04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696
+
+The base model weights are NOT redistributed inside this artifact package
+and are loaded separately from Hugging Face (or a verified local copy)
+with fail-closed SHA-256 verification.
+
+========================================================================
+Training Data Provenance & License Summary
+========================================================================
+
+Raw training datasets are NOT redistributed in this package. The weights
+of `RuDecider-0.8B-v3.2u2` were trained locally on AMD Radeon 8060S
+(gfx1151, ROCm 7.14.1) using Russian-language decision formulations
+derived from the following upstream corpora and procedural generators:
+
+- RussianSuperGLUE (RuCoS, MuSeRC, DaNetQA, TERRa, RCB, PARus): MIT
+- MultiNLI / XNLI (Russian subsets): CC BY-SA 4.0
+- PolyAI/banking77 (Russian conversion): CC BY 4.0
+- AmazonScience/massive (ru-RU): CC BY 4.0
+- MonoHime/ru_sentiment_dataset: upstream card does not declare a single
+  unified license (aggregates six public Russian sentiment corpora,
+  including RuSentiment under CC BY-NC-SA 4.0); users reproducing the
+  full training mixture for commercial redistribution should audit
+  upstream sentiment sources independently.
+- Project procedural generators (`procedural_twin`,
+  `procedural_long_policy`, `needle_*`): Apache License, Version 2.0.
